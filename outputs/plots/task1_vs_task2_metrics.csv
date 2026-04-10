@@ -1,0 +1,3 @@
+model,pitch_histogram_distance_to_reference,rhythm_diversity_score
+task1,0.29989203,0.03863636
+task2_vae,1.00000000,0.00000000

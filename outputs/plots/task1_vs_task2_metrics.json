@@ -1,0 +1,11 @@
+{
+  "reference_pattern": "ref_*.mid",
+  "task1": {
+    "pitch_histogram_distance_to_reference": 0.2998920313317847,
+    "rhythm_diversity_score": 0.038636363636363635
+  },
+  "task2_vae": {
+    "pitch_histogram_distance_to_reference": 0.9999999999999998,
+    "rhythm_diversity_score": 0.0
+  }
+}
