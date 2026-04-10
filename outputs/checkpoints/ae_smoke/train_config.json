@@ -1,0 +1,15 @@
+{
+  "processed_dir": "i:\\music-generation-unsupervised\\data\\processed",
+  "split_dir": "i:\\music-generation-unsupervised\\data\\train_test_split",
+  "genre": "The Beatles",
+  "batch_size": 16,
+  "epochs": 1,
+  "lr": 0.001,
+  "hidden_dim": 256,
+  "latent_dim": 128,
+  "num_layers": 2,
+  "dropout": 0.1,
+  "max_windows_per_file": 8,
+  "seed": 42,
+  "output_dir": "i:\\music-generation-unsupervised\\outputs\\checkpoints\\ae_smoke"
+}
