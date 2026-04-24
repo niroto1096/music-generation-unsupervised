@@ -1,11 +1,6 @@
 
 __pycache__/
-.DS_Store
-*.npy
-*.npz
 *.pt
-*.mid
-!deliverables/**/*.mid
 *.mp3
 *.wav
 *.rar
