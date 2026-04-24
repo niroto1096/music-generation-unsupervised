@@ -1,1 +1,17 @@
 data/
+!data/demo/
+!data/demo/**
+outputs/checkpoints/
+outputs/generated_midis/
+outputs/plots/
+outputs/survey_results/
+venv/
+__pycache__/
+.DS_Store
+*.npy
+*.npz
+*.pt
+*.mid
+!deliverables/**/*.mid
+*.mp3
+*.wav

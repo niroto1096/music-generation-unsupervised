@@ -56,7 +56,25 @@ class LSTMVAE(nn.Module):
         dec_in = h0.unsqueeze(1).repeat(1, seq_len, 1)
         dec_h, _ = self.decoder(dec_in)
         logits = self.out(dec_h)
-        return torch.sigmoid(logits)
+        probs = torch.sigmoid(logits)
+        if not self.training:
+            out_final = torch.zeros_like(probs)
+            batch, slen, p_bins = probs.shape
+            for b in range(batch):
+                for s in range(slen):
+                    step_probs = probs[b, s]
+                    sampled = torch.bernoulli(step_probs)
+                    num_active = sampled.sum().item()
+                    if num_active > 6:
+                        _, top_indices = torch.topk(step_probs, 6)
+                        out_final[b, s, top_indices] = 1.0
+                    elif num_active > 0:
+                        out_final[b, s] = sampled
+                    else:
+                        _, top_indices = torch.topk(step_probs, 1)
+                        out_final[b, s, top_indices] = 1.0
+            return out_final
+        return probs
 
     def forward(
         self, x: torch.Tensor

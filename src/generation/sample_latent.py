@@ -17,11 +17,15 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _input_dim_and_pitch_min(processed_dir: Path) -> tuple[int, int]:
+def _input_dim_pitch_min_seq_len(processed_dir: Path) -> tuple[int, int, int]:
     first = (processed_dir / "manifest.jsonl").read_text(encoding="utf-8").splitlines()[0]
     row = json.loads(first)
     with np.load(processed_dir / row["npz_path"], allow_pickle=False) as z:
-        return int(z["windows"].shape[-1]), int(z["pitch_min"])
+        return (
+            int(z["windows"].shape[-1]),
+            int(z["pitch_min"]),
+            int(z["windows"].shape[1]),
+        )
 
 
 def main() -> None:
@@ -38,8 +42,7 @@ def main() -> None:
     rng = np.random.default_rng(args.seed)
     cfg = _read_json(Path(args.train_config))
     processed_dir = Path(args.processed_dir)
-    input_dim, pitch_min = _input_dim_and_pitch_min(processed_dir)
-    seq_len = int(cfg.get("window_bars", 4)) * 16
+    input_dim, pitch_min, seq_len = _input_dim_pitch_min_seq_len(processed_dir)
     latent_dim = int(cfg.get("latent_dim", 128))
 
     model = LSTMVAE(

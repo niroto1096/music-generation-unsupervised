@@ -1,0 +1,414 @@
+Unsupervised Neural Network for
+Multi-Genre Music Generation
+Course: CSE425/EEE474 Neural Networks
+Submission Deadline : 10 thApril, 2026
+1. Project Motivation
+Music is a structured temporal signal containing complex patterns such as:
+• Melody progression
+• Harmony and chords
+• Rhythm and tempo variation
+• Genre-specific style distributions
+Traditional supervised learning requires labeled music data, which is expensive. There-
+fore, this project focuses on unsupervised generative neural networksthat can learn
+musical representations without explicit genre labels.
+Goal: Build a deep unsupervised model capable of generating novel music pieces across
+multiple genres such as Classical, Jazz, Rock, Pop, and Electronic.
+2. Problem Definition
+Let a music sequence be represented as:
+X = {x1, x2, ..., xT }
+where each xt is a symbolic event such as:
+• note-on event
+• note-off event
+• velocity
+• duration
+The objective is to learn an unsupervised generative distribution:
+pθ(X)
+such that the model can sample:
+ˆX ∼ pθ(X)
+to generate realistic genre-consistent music.
+13. Dataset Requirements
+Students must use at least one publicly available MIDI dataset listed below:
+Dataset Name Genre Coverage Official Link
+MAESTRO Dataset Classical Piano MAESTRO Download
+Lakh MIDI Dataset Multi-Genre Collection Lakh MIDI Download
+Groove MIDI Dataset Jazz / Drums / Rhythm Groove Dataset Download
+Table 1: Recommended MIDI datasets for multi-genre music generation
+Preprocessing Pipeline
+1. Convert MIDI into piano-roll or token-based representation
+2. Normalize timing resolution (e.g., 16 steps per bar)
+3. Segment sequences into fixed-length windows
+4. Model Tasks and Mathematical Formulation
+1 Task 1 (Easy): LSTM Autoencoder Music Gener-
+ator
+Goal
+Implement a basic unsupervised LSTM Autoencoder that reconstructs and generates
+short music sequences from a single genre.
+Mathematical Model
+Encoder learns latent embedding:
+z = fϕ(X)
+Decoder reconstructs:
+ˆX = gθ(z)
+Loss Function
+LAE =
+TX
+t=1
+∥xt − ˆxt∥2
+2Deliverables
+• Autoencoder implementation code
+• Reconstruction loss curve
+• 5 generated MIDI samples
+2 Task 2 (Medium): Variational Autoencoder (VAE)
+Multi-Genre Generator
+Goal
+Extend Task 1 into a VAE to generate more diverse music across multiple genres.
+Latent Distribution
+qϕ(z|X) = N (µ(X), σ(X))
+Sampling:
+z = µ + σ ⊙ ϵ, ϵ ∼ N (0, I)
+Loss Function
+LV AE = Lrecon + βDKL(qϕ(z|X)∥p(z))
+Deliverables
+• VAE code with KL-divergence loss
+• Multi-genre generation outputs (8 samples)
+• Metric comparison vs Task 1
+3 Task 3 (Hard): Transformer-Based Music Gener-
+ator
+Goal
+Develop a Transformer decoder capable of generating long coherent sequences.
+Autoregressive Probability
+p(X) =
+TY
+t=1
+p(xt|x<t)
+3Training Loss
+LT R = −
+TX
+t=1
+log pθ(xt|x<t)
+Perplexity Metric
+P erplexity = exp
+ 1
+T LT R
+
+Deliverables
+• Transformer architecture implementation
+• Perplexity evaluation report
+• 10 long-sequence generated compositions
+4 Task 4 (Advanced): Reinforcement Learning for
+Human Preference Tuning
+Goal
+Improve music generation quality by optimizing the model using human feedback.
+RLHF Objective
+Generated music sample:
+Xgen ∼ pθ(X)
+Human reward score:
+r = HumanScore (Xgen)
+Optimization objective:
+max
+θ
+E[r(Xgen)]
+Policy Gradient Update
+∇θJ(θ) = E [r∇θ log pθ(X)]
+Deliverables
+• Human listening survey dataset (minimum 10 participants)
+• Reward model or scoring function implementation
+• RL fine-tuned generator outputs (10 samples)
+• Comparison before vs after RL tuning
+4Task LevelModel
+Goal
+Mathematical Formulation (Key
+Equations)
+Required Deliverables
+Task 1
+(Easy)
+LSTM
+Autoen-
+coder for
+single-genre
+generation
+z = fϕ(X)
+ˆX = gθ(z)
+LAE=
+TX
+t=1
+∥xt −ˆxt∥2
+• Autoencoder implementation
+code
+• Reconstruction loss curve
+• 5 generated MIDI samples
+Task 2
+(Medium)
+Variational
+Autoen-
+coder
+(VAE) for
+multi-genre
+diversity
+qϕ(z|X) =N(µ(X), σ(X))
+z = µ+σ ⊙ϵ, ϵ ∼ N(0, I)
+LV AE= Lrecon+βDKL(q(z|X)∥p(z))
+DKL(q∥p) =
+Z
+q(z) logq(z)
+p(z)dz
+• VAE code with KL-divergence
+loss
+• Multi-genre outputs (8 sam-
+ples)
+• Latent interpolation experi-
+ment
+• Metrics vs Task 1 comparison
+Task 3
+(Hard)
+Transformer
+for long co-
+herent
+sequence
+generation
+p(X) =
+TY
+t=1
+p(xt|x<t)
+LT R= −
+TX
+t=1
+logpθ(xt|x<t)
+P erplexity= exp
+1
+T LT R
+
+ht = Emb(xt) +Emb(genre)
+• Transformer implementation
+• Perplexity evaluation report
+• 10 long generated composi-
+tions
+• Baseline comparison results
+Task 4
+(Ad-
+vanced)
+Reinforcement
+Learning
+for Human
+Preference
+Tuning
+(RLHF)
+Xgen ∼ pθ(X)
+r = HumanScore(Xgen)
+J(θ) =E[r(Xgen)]
+maxθ J(θ)
+∇θJ(θ) =E[r∇θlogpθ(X)]
+• Human listening survey (10+
+users)
+• Reward scoring func-
+tion/model
+• RL fine-tuned music outputs
+• Before vs after improvement
+analysis
+Table 2: Four-task roadmap with complete mathematical objectives and deliverables
+55. Evaluation Metrics
+Pitch Histogram Similarity
+H(p, q) =
+12X
+i=1
+|pi − qi|
+Rhythm Diversity Score
+Drhythm = #unique durations
+#total notes
+Repetition Ratio
+R = #repeated patterns
+#total patterns
+Human Listening Score
+Students must conduct a listening survey:
+Score human ∈ [1, 5]
+65 Algorithms for the tasks
+Algorithm 1 Task 1: LSTM Autoencoder for Single-Genre Music Generation
+Require: MIDI dataset D = {Xi}N
+i=1 (single genre)
+Require: Encoder fϕ, Decoder gθ
+Require: Epochs E, Learning rate η
+1: Initialize parameters ϕ, θ
+2: for epoch = 1 to E do
+3: for each batch X in D do
+4: Encode latent vector:
+z = fϕ(X)
+5: Decode reconstruction:
+ˆX = gθ(z)
+6: Compute reconstruction loss:
+LAE = ∥X − ˆX∥2
+7: Update parameters:
+(ϕ, θ) ← (ϕ, θ) − η∇LAE
+8: end for
+9: end for
+10: Generate new music by sampling latent codes z
+11: Output MIDI compositions
+7Algorithm 2 Task 2: Variational Autoencoder (VAE) for Multi-Genre Generation
+Require: Multi-genre MIDI dataset D = {Xi, yi}
+Require: Encoder qϕ(z|X), Decoder pθ(X|z)
+Require: KL weight β, Epochs E
+1: Initialize parameters ϕ, θ
+2: for epoch = 1 to E do
+3: for each batch X in D do
+4: Compute encoder outputs:
+(µ, σ) = Encoderϕ(X)
+5: Sample latent vector using reparameterization:
+z = µ + σ ⊙ ϵ, ϵ ∼ N (0, I)
+6: Decode reconstructed sequence:
+ˆX = Decoderθ(z)
+7: Reconstruction loss:
+Lrecon = ∥X − ˆX∥2
+8: KL divergence:
+LKL = DKL(qϕ(z|X)∥p(z))
+9: Total VAE objective:
+LV AE = Lrecon + βLKL
+10: Update parameters:
+(ϕ, θ) ← (ϕ, θ) − η∇LV AE
+11: end for
+12: end for
+13: Generate diverse multi-genre music by sampling z ∼ N (0, I)
+14: Output generated MIDI files
+8Algorithm 3 Task 3: Transformer for Long-Horizon Music Generation
+Require: Tokenized MIDI dataset D = {x1, . . . , xT }
+Require: Transformer parameters θ
+Require: Epochs E
+1: Initialize Transformer model pθ
+2: for epoch = 1 to E do
+3: for each sequence X in D do
+4: for time step t = 1 to T do
+5: Predict next token distribution:
+pθ(xt|x<t)
+6: end for
+7: Compute autoregressive loss:
+LT R = −
+TX
+t=1
+log pθ(xt|x<t)
+8: Update Transformer weights:
+θ ← θ − η∇LT R
+9: end for
+10: end for
+11: Generate long compositions by iterative sampling:
+xt ∼ pθ(xt|x<t)
+12: Output multi-minute coherent MIDI compositions
+9Algorithm 4 Task 4: Reinforcement Learning for Human Preference Music Tuning
+(RLHF)
+Require: Pretrained generator policy pθ(X)
+Require: Human feedback reward function r(X)
+Require: RL steps K, Learning rate η
+1: Initialize policy parameters θ
+2: for iteration = 1 to K do
+3: Generate music samples:
+Xgen ∼ pθ(X)
+4: Collect human preference score:
+r = HumanScore (Xgen)
+5: Compute expected reward objective:
+J(θ) = E[r(Xgen)]
+6: Policy gradient update:
+∇θJ(θ) = E [r∇θ log pθ(X)]
+7: Update generator parameters:
+θ ← θ + η∇θJ(θ)
+8: end for
+9: Output RLHF-tuned music generation model
+10: Compare before/after human satisfaction
+10Baseline Models for Comparison
+Students must compare results against at least two baselines:
+• Random Note Generator (Naive)
+• Markov Chain Music Model
+• MuseGAN baseline (optional)
+Performance Comparison Table (Task 1–Task 4)
+Model Loss Perplexity Rhythm Diversity Human Score Genre Control
+Random Generator – – Low 1.1 None
+Markov Chain – – Medium 2.3 Weak
+Task 1: Autoencoder 0.82 – Medium 3.1 Single Genre
+Task 2: VAE Multi-Genre 0.65 – High 3.8 Moderate
+Task 3: Transformer – 12.5 Very High 4.4 Strong
+Task 4: RLHF-Tuned Model – 11.2 Very High 4.8 Strongest
+Table 3: Comparison of baseline and task-level models for multi-genre music generation
+Judging Rubric (Evaluation Criteria)
+All projects will be evaluated using the following rubric:
+Category Judging Criteria Weight
+Dataset Preparation Correct MIDI preprocessing, genre coverage, and
+proper train-test split
+15%
+Model Implementation Correct architecture, loss formulation, stable
+training, reproducibility
+25%
+Music Generation Quality Musical coherence, creativity, absence of noise or
+repetition
+20%
+Baseline Comparison Strong comparison against at least 2 baseline mod-
+els
+15%
+Evaluation Metrics Proper quantitative metrics + qualitative listening
+evaluation
+15%
+Final Report and Presentation Well-structured report, diagrams, result tables,
+discussion
+10%
+Table 4: Final grading rubric for the project assignment
+11Final Submission Requirements
+Each group must submit:
+1. GitHub repository or ZIP source code
+2. Generated MIDI samples (5–15 files)
+3. Evaluation results + plots
+4. Final report PDF (6–10 pages)
+7. GitHub-Style Project Source Structure
+Students must submit code in the following professional structure:
+music-generation-unsupervised/
+README.md
+requirements.txt
+data/
+raw_midi/
+processed/
+train_test_split/
+notebooks/
+preprocessing.ipynb
+baseline_markov.ipynb
+src/
+config.py
+preprocessing/
+midi_parser.py
+tokenizer.py
+piano_roll.py
+models/
+autoencoder.py
+vae.py
+transformer.py
+diffusion.py
+training/
+train_ae.py
+train_vae.py
+train_transformer.py
+12evaluation/
+metrics.py
+pitch_histogram.py
+rhythm_score.py
+generation/
+sample_latent.py
+generate_music.py
+midi_export.py
+outputs/
+generated_midis/
+plots/
+survey_results/
+report/
+final_report.tex
+architecture_diagrams/
+references.bib
+8. Final Submission Checklist
+1. Source code repository (GitHub or ZIP)
+2. Generated MIDI samples (5–15 files)
+3. Evaluation metrics table + plots
+4. Final report PDF (6–8 pages in any Template Links of Overleaf)
+Conference Paper Template Links (Overleaf)
+Use any one of the following Overleaf templates to format your final report:
+• IEEE Conference Template: https://www.overleaf.com/latex/templates/ieee-
+conference-template
+• NeurIPS 2024 Template: https://www.overleaf.com/latex/templates/neurips-
+2024
+• ICLR 2025 Template: https://www.overleaf.com/latex/templates/template-for-
+iclr-2025-conference-submission
+• ICML 2025 Template: https://www.overleaf.com/latex/templates/icml2025-template
+• AAAI Press LaTeX Template:https://www.overleaf.com/latex/templates/aaai-
+press-latex-template
+Note: Choose exactly one style for your final research report.
+13

@@ -1,0 +1,60 @@
+{
+  "description": "Perplexity = exp(cross-entropy loss) on training batches (Task 3).",
+  "best_train_loss": 3.2330387055873873,
+  "perplexity": 25.356591236940545,
+  "epochs_ran": 10,
+  "seq_len": 256,
+  "data_dir": "I:\\kanglu f\\data/demo",
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.185684072971344,
+      "perplexity": 65.73845543944168
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.7740060865879057,
+      "perplexity": 43.55419769454366
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.4603566884994508,
+      "perplexity": 31.828327288502667
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.3513089239597322,
+      "perplexity": 28.540065982017406
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.3083270847797395,
+      "perplexity": 27.339350777959222
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.282310026884079,
+      "perplexity": 26.63723441104729
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.2641311049461366,
+      "perplexity": 26.157373101723675
+    },
+    {
+      "epoch": 8,
+      "train_loss": 3.251152342557907,
+      "perplexity": 25.820076353452478
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.2420008301734926,
+      "perplexity": 25.584861532216753
+    },
+    {
+      "epoch": 10,
+      "train_loss": 3.2330387055873873,
+      "perplexity": 25.356591236940545
+    }
+  ]
+}
