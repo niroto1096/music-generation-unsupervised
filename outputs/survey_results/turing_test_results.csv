@@ -1,0 +1,7 @@
+# average of 10 people's scores for each sample
+
+sample,average_score
+sample,average_score
+task1_sample_03,3.2
+task2_vae_sample_05,4.3
+task3_transformer_sample_02,4.4

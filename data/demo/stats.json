@@ -1,0 +1,11 @@
+{
+  "raw_midi_dir": "I:\\kanglu f\\data\\demo",
+  "processed_dir": "I:\\kanglu f\\data\\demo",
+  "steps_per_bar": 16,
+  "window_bars": 4,
+  "hop_bars": 1,
+  "files_seen": 5,
+  "files_ok": 5,
+  "files_failed": 0,
+  "total_windows": 206
+}

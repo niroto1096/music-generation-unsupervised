@@ -1,0 +1,6 @@
+Model,Pitch Hist Similarity,Rhythm Diversity Score,Repetition Ratio
+Baseline (Random),0.5465,0.0021,0.0000
+Baseline (Markov),0.3828,0.0064,0.0000
+Task 1 (AE),0.5889,0.1938,0.0000
+Task 2 (VAE),0.0000,0.0075,0.0000
+Task 3 (Transformer),0.4738,0.0178,0.0007

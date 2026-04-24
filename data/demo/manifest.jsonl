@@ -1,0 +1,5 @@
+{"npz_path": "Classical/mozartish_01.npz", "genre": "Classical", "source_midi": "mozartish_01.mid", "windows": 48, "window_steps": 64, "pitch_min": 21, "pitch_max": 109, "steps_per_bar": 16, "window_bars": 4, "hop_bars": 1}
+{"npz_path": "Jazz/swing_01.npz", "genre": "Jazz", "source_midi": "swing_01.mid", "windows": 40, "window_steps": 64, "pitch_min": 21, "pitch_max": 109, "steps_per_bar": 16, "window_bars": 4, "hop_bars": 1}
+{"npz_path": "Rock/riff_01.npz", "genre": "Rock", "source_midi": "riff_01.mid", "windows": 36, "window_steps": 64, "pitch_min": 21, "pitch_max": 109, "steps_per_bar": 16, "window_bars": 4, "hop_bars": 1}
+{"npz_path": "Pop/hook_01.npz", "genre": "Pop", "source_midi": "hook_01.mid", "windows": 44, "window_steps": 64, "pitch_min": 21, "pitch_max": 109, "steps_per_bar": 16, "window_bars": 4, "hop_bars": 1}
+{"npz_path": "Electronic/synth_01.npz", "genre": "Electronic", "source_midi": "synth_01.mid", "windows": 38, "window_steps": 64, "pitch_min": 21, "pitch_max": 109, "steps_per_bar": 16, "window_bars": 4, "hop_bars": 1}

@@ -1,0 +1,17 @@
+{
+  "raw_midi_dir": "i:\\music-generation-unsupervised\\data\\raw_midi",
+  "processed_dir": "i:\\music-generation-unsupervised\\data\\processed",
+  "steps_per_bar": 16,
+  "beats_per_bar_assumed": 4,
+  "pitch_min": 21,
+  "pitch_max": 109,
+  "use_velocity": true,
+  "window_bars": 4,
+  "hop_bars": 1,
+  "window_steps": 64,
+  "hop_steps": 16,
+  "files_seen": 17256,
+  "files_ok": 16977,
+  "files_failed": 279,
+  "total_windows": 1814900
+}

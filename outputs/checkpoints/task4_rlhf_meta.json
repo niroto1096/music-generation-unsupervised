@@ -1,0 +1,7 @@
+{
+  "method": "REINFORCE_with_histogram_reward",
+  "checkpoint_in": "outputs\\checkpoints\\transformer_best.pt",
+  "reward_model": "outputs\\checkpoints\\task4_reward_model.pt",
+  "pg_steps": 80,
+  "ce_epochs": 1
+}
